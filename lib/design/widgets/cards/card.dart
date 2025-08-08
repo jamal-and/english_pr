@@ -1,4 +1,3 @@
-import 'package:english_pr/design/styles/shapes.dart';
 import 'package:english_pr/logic/utils/assets.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -24,10 +23,30 @@ class PromoCard extends StatelessWidget {
         alignment: alignment,
         child: Container(
           margin: generalPadding,
-          width: kDeviceWidth * 1,
+          width: kDeviceWidth * 0.8,
           height: height,
           decoration: cardDecoration(
             color: AppColors.primary,
+          ).copyWith(
+            gradient: LinearGradient(
+              colors: [
+                AppColors.primary.withOpacity(0.8),
+                AppColors.primary,
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            border: Border.all(
+              color: AppColors.white,
+              width: 2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.black.withOpacity(0.2),
+                blurRadius: 10,
+                offset: const Offset(0, 5),
+              ),
+            ],
           ),
           child: Stack(
             children: [
@@ -37,19 +56,27 @@ class PromoCard extends StatelessWidget {
                   Assets.assetsIconsPattern,
                   fit: BoxFit.cover,
                   height: height + 20,
-                  color: AppColors.white.withOpacity(0.8),
+                  color: AppColors.white.withOpacity(0.1),
                 ),
               ),
               Align(
-                alignment: Alignment.centerLeft,
+                alignment: Alignment.center,
                 child: Padding(
                   padding: generalPadding,
                   child: Text(
                     title,
+                    textAlign: TextAlign.center,
                     style: const TextStyle(
                       color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.w600,
+                      fontSize: 24,
+                      fontFamily: 'Laila',
+                      fontWeight: FontWeight.bold,
+                      shadows: [
+                        Shadow(
+                          color: Colors.black,
+                          blurRadius: 2,
+                        ),
+                      ],
                     ),
                   ),
                 ),
